@@ -1,1 +1,286 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون آنلاین شیمی دهم</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(140deg,#10152e,#25204b,#111b35);
+ color:#fff;line-height:2;
+}
+.container{max-width:850px;margin:auto;padding:18px}
+header{
+ text-align:center;padding:28px 15px;
+ border:1px solid #7164a8;border-radius:22px;
+ background:linear-gradient(120deg,#27234d,#172c48);
+ box-shadow:0 10px 35px #0006;
+}
+.atom{font-size:58px;color:#bda6ff}
+h1{font-size:25px;color:#d9c8ff;margin:0}
+.subtitle{color:#b7c9e9}
+.info{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ margin-top:20px;
+}
+input,textarea{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #625e91;background:#171e3b;
+ color:white;font-size:15px;font-family:inherit;
+}
+input::placeholder,textarea::placeholder{color:#a9abc4}
+.panel{
+ background:#1a2341;border:1px solid #39486d;
+ border-radius:17px;padding:20px;margin-top:20px;
+}
+.section-title{color:#c8b5ff;font-size:19px}
+.question{
+ background:#222d4e;border:1px solid #405176;
+ border-radius:13px;padding:16px;margin:15px 0;
+}
+.question p{margin-top:0;font-weight:bold}
+.option{
+ display:block;padding:9px 12px;margin:8px 0;
+ border-radius:9px;background:#303c60;
+ cursor:pointer;
+}
+.option:hover{background:#46557e}
+.option input{width:auto;margin-left:8px}
+textarea{min-height:100px;resize:vertical}
+button{
+ border:0;border-radius:12px;padding:14px 22px;
+ background:linear-gradient(100deg,#9272e8,#477fd4);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;font-family:inherit;
+}
+button:disabled{opacity:.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#timer{
+ position:sticky;top:5px;z-index:5;
+ text-align:center;background:#382c65;
+ border:1px solid #9d86e5;border-radius:12px;
+ padding:8px;font-size:19px;font-weight:bold;
+}
+#result{display:none;background:#183e3b;border:1px solid #4bbca5}
+.small{font-size:12px;color:#bdc7e0}
+@media(max-width:550px){
+ .info{grid-template-columns:1fr}
+ h1{font-size:21px}
+ .container{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="atom">⚛</div>
+ <h1>آزمون آنلاین شیمی دهم</h1>
+ <div class="subtitle">فصل اول | کیهان، زادگاه الفبای هستی</div>
+ <p>اندیشیدن، تحلیل کردن، کشف کردن!</p>
+ <div class="small">آزمون اختصاصی کلاس شیمی</div>
+</header>
+
+<div class="panel">
+ <div class="section-title">اطلاعات دانش‌آموز</div>
+ <div class="info">
+  <input id="student" placeholder="نام و نام خانوادگی" required>
+  <input id="className" placeholder="نام کلاس / پایه" required>
+ </div>
+</div>
+
+<div id="timer">زمان باقی‌مانده: ۴۰:۰۰</div>
+
+<div class="panel">
+ <div class="section-title">بخش اول | سؤالات چهارگزینه‌ای</div>
+ <p class="small">هر سؤال یک نمره دارد. فقط یک گزینه را انتخاب کنید.</p>
+ <div id="mcq"></div>
+</div>
+
+<div class="panel">
+ <div class="section-title">بخش دوم | سؤالات تشریحی</div>
+ <p class="small">هر سؤال ۳ نمره دارد. پاسخ‌ها را با دقت و همراه با مراحل حل بنویسید.</p>
+
+ <div class="question">
+  <p>۱. آرایش الکترونی اتم گوگرد با عدد اتمی ۱۶ را بنویسید و تعداد الکترون‌های لایه ظرفیت آن را مشخص کنید.</p>
+  <textarea id="w1" placeholder="پاسخ خود را بنویسید..."></textarea>
+ </div>
+
+ <div class="question">
+  <p>۲. دو ایزوتوپ یک عنصر چه شباهت‌ها و چه تفاوت‌هایی با یکدیگر دارند؟</p>
+  <textarea id="w2" placeholder="پاسخ خود را بنویسید..."></textarea>
+ </div>
+
+ <div class="question">
+  <p>۳. عنصر فرضی X دو ایزوتوپ با جرم‌های ۱۰ و ۱۱ دارد. اگر فراوانی ایزوتوپ اول ۸۰ درصد باشد، میانگین جرم اتمی عنصر را محاسبه کنید.</p>
+  <textarea id="w3" placeholder="مراحل محاسبه و پاسخ نهایی..."></textarea>
+ </div>
+
+ <div class="question">
+  <p>۴. توضیح دهید چرا عناصر یک گروه از جدول دوره‌ای، خواص شیمیایی مشابهی دارند؟</p>
+  <textarea id="w4" placeholder="پاسخ خود را بنویسید..."></textarea>
+ </div>
+
+ <div class="question">
+  <p>تصویر پاسخ دست‌نویس (اختیاری)</p>
+  <input type="file" id="photo" accept="image/*">
+  <div class="small">اگر پاسخ‌ها را روی کاغذ نوشته‌اید، تصویر آن را نیز می‌توانید ارسال کنید.</div>
+ </div>
+</div>
+
+<div class="panel" id="result">
+ <div class="section-title">نتیجه بخش تستی</div>
+ <h2 id="score"></h2>
+ <p id="feedback"></p>
+ <p class="small">نمره تشریحی باید توسط دبیر بررسی شود.</p>
+</div>
+
+<div class="actions">
+ <button id="submit" onclick="finishExam()">پایان آزمون و دریافت پاسخ‌نامه</button>
+ <button id="download" onclick="downloadAnswers()" style="display:none">دانلود پاسخ‌نامه</button>
+</div>
+<p class="small" style="text-align:center">
+پس از پایان، فایل پاسخ‌نامه را برای دبیر ارسال کنید.
+</p>
+</div>
+
+<script>
+const questions=[
+{q:"عدد اتمی یک عنصر نشان‌دهنده چیست؟",
+o:["تعداد نوترون‌ها","تعداد پروتون‌ها","مجموع پروتون و نوترون","تعداد لایه‌ها"],a:1},
+{q:"کدام ذره در تعیین هویت یک عنصر نقش اصلی دارد؟",
+o:["الکترون","نوترون","پروتون","فوتون"],a:2},
+{q:"اتم‌های یک عنصر که عدد اتمی یکسان و عدد جرمی متفاوت دارند چه نامیده می‌شوند؟",
+o:["یون","ایزوتوپ","مولکول","آلوتروپ"],a:1},
+{q:"حداکثر تعداد الکترون در لایه دوم اتم چند عدد است؟",
+o:["۲","۸","۱۸","۳۲"],a:1},
+{q:"آرایش الکترونی کدام گزینه مربوط به اتم سدیم با عدد اتمی ۱۱ است؟",
+o:["۲،۸،۱","۲،۷،۲","۲،۶،۳","۲،۸،۲"],a:0},
+{q:"کدام ذره بار الکتریکی منفی دارد؟",
+o:["پروتون","نوترون","الکترون","هسته"],a:2},
+{q:"اگر اتمی ۱۲ پروتون و ۱۲ نوترون داشته باشد، عدد جرمی آن چند است؟",
+o:["۱۲","۲۴","۶","۳۶"],a:1},
+{q:"عناصر یک دوره از جدول دوره‌ای در حالت پایه معمولاً چه ویژگی مشترکی دارند؟",
+o:["تعداد الکترون ظرفیت برابر","تعداد لایه‌های الکترونی برابر","عدد اتمی برابر","تعداد نوترون برابر"],a:1}
+];
+
+let correct=0;
+let finished=false;
+let remaining=40*60;
+let report="";
+
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+const arranged=shuffle(questions).map(q=>{
+ const opts=shuffle(q.o.map((v,i)=>({v,index:i})));
+ return {...q,opts};
+});
+
+const mcq=document.getElementById("mcq");
+arranged.forEach((q,i)=>{
+ let div=document.createElement("div");
+ div.className="question";
+ let p=document.createElement("p");
+ p.textContent=(i+1)+". "+q.q;
+ div.appendChild(p);
+ q.opts.forEach((op,j)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="q"+i;
+  radio.value=op.index;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(" "+["الف","ب","ج","د"][j]+") "+op.v));
+  div.appendChild(label);
+ });
+ mcq.appendChild(div);
+});
+
+function fa(n){
+ return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function finishExam(){
+ if(finished)return;
+ const student=document.getElementById("student").value.trim();
+ const cls=document.getElementById("className").value.trim();
+ if(!student||!cls){
+  alert("لطفاً نام دانش‌آموز و نام کلاس را وارد کنید.");
+  return;
+ }
+ if(!confirm("آیا از پایان آزمون مطمئن هستید؟"))return;
+
+ finished=true;
+ clearInterval(clock);
+ correct=0;
+ let details="";
+ arranged.forEach((q,i)=>{
+  let selected=document.querySelector('input[name="q'+i+'"]:checked');
+  let chosen=selected?Number(selected.value):-1;
+  let right=q.a;
+  if(chosen===right)correct++;
+  details+=(i+1)+". "+q.q+"\nپاسخ دانش‌آموز: "+
+  (chosen===-1?"بدون پاسخ":q.o[chosen])+
+  "\nپاسخ صحیح: "+q.o[right]+"\n\n";
+ });
+ report=
+ "آزمون آنلاین شیمی دهم - فصل اول\n"+
+ "نام دانش‌آموز: "+student+"\n"+
+ "کلاس: "+cls+"\n"+
+ "نمره تستی: "+correct+" از ۸\n\n"+
+ "پاسخ‌های تستی:\n"+details+
+ "\nپاسخ‌های تشریحی:\n"+
+ [1,2,3,4].map(i=>i+". "+document.getElementById("w"+i).value).join("\n\n");
+ const file=document.getElementById("photo").files[0];
+ if(file)report+="\n\nتصویر پاسخ: "+file.name;
+ document.getElementById("score").textContent=
+ "نمره تستی شما: "+fa(correct)+" از ۸";
+ document.getElementById("feedback").textContent=
+ correct>=7?"عالی! عملکرد بسیار خوبی داشتی.":correct>=5?
+ "خوب است؛ پاسخ‌هایت را مرور کن.":"نیاز به مرور بیشتر مطالب فصل داری.";
+ document.getElementById("result").style.display="block";
+ document.getElementById("download").style.display="inline-block";
+ document.getElementById("submit").disabled=true;
+ document.querySelectorAll("input,textarea").forEach(el=>el.disabled=true);
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function downloadAnswers(){
+ if(!report)return;
+ const blob=new Blob(["\uFEFF"+report],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="chemistry-exam-answer.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+const clock=setInterval(()=>{
+ if(finished)return;
+ remaining--;
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+ document.getElementById("timer").textContent=
+ "زمان باقی‌مانده: "+fa(m)+":"+fa(s).padStart(2,"۰");
+ if(remaining<=0){
+  clearInterval(clock);
+  alert("زمان آزمون به پایان رسید.");
+  finishExam();
+ }
+},1000);
+</script>
+</body>
+</html>
